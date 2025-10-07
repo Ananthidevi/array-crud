@@ -24,7 +24,8 @@ const getproductbyId = (req,res)=>{
 //post api
 const createProduct = (req,res)=>{
     const{title,price} =req.body;
-    if(!title || !price){ //both are must
+   try{
+     if(!title || !price){ //both are must
         return res.status(400).json({message:"Both fields are requried "});
 }
 
@@ -37,7 +38,11 @@ const newProduct = {
     }
     productModel.push(newProduct);//new array
     res.status(201).json(newProduct);
+   }catch(err){
+    console.log(err.message);
+    
+   }
 }
 
 
-module.exports = {getallProducts,getproductbyId };
+module.exports = {getallProducts,getproductbyId, createProduct};
